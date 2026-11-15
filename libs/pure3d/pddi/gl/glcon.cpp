@@ -687,8 +687,13 @@ pglPrimBuffer::~pglPrimBuffer()
     delete [] uv;
     delete [] colour;
 
+    if(vertexBuffer)
+        glDeleteBuffers(1, &vertexBuffer);
+    if(indexBuffer)
+        glDeleteBuffers(1, &indexBuffer);
+
     context->ADD_STAT(PDDI_STAT_BUFFERED_COUNT, -1);
-    context->ADD_STAT(PDDI_STAT_BUFFERED_ALLOC, -mem / 1024.0f);
+    context->ADD_STAT(PDDI_STAT_BUFFERED_ALLOC, -(float)mem / 1024.0f);
 }
 
 pddiPrimBufferStream* pglPrimBuffer::Lock()
