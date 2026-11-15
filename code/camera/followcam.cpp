@@ -159,7 +159,7 @@ void FollowCam::Update( unsigned int milliseconds )
     ISuperCamTarget* target = mTargets[ mActiveTarget ];
 
 #ifdef CUT_LOOK
-#if defined(RAD_CONSOLE)
+#if defined(RAD_CONSOLE) && !defined(RAD_LINUX) // Linux uses the PC camera bindings
     float leftRight = mController->GetValue( SuperCamController::stickX );
 #elif defined(RAD_PC) || defined(RAD_LINUX)
     float left = mController->GetValue( SuperCamController::carLookLeft );
@@ -928,7 +928,7 @@ void FollowCam::GetTargetPosition( rmt::Vector* position,
 #ifdef TURN_LOOK
         float lookLeftRight = 0.0f;
 
-#if defined(RAD_CONSOLE)
+#if defined(RAD_CONSOLE) && !defined(RAD_LINUX) // Linux uses the PC camera bindings
         lookUp = mController->GetValue( SuperCamController::stickY );
         lookLeftRight = mController->GetValue( SuperCamController::stickX );
 #elif defined(RAD_PC) || defined(RAD_LINUX)
@@ -941,7 +941,7 @@ void FollowCam::GetTargetPosition( rmt::Vector* position,
         lookLeftRight = mController->GetValue( SuperCamController::r2 ) - mController->GetValue( SuperCamController::l2 );
 #endif
 #else
-#if defined(RAD_CONSOLE)
+#if defined(RAD_CONSOLE) && !defined(RAD_LINUX) // Linux uses the PC camera bindings
         lookUp = mController->GetValue( SuperCamController::stickY );
 #elif defined(RAD_PC) || defined(RAD_LINUX)
         lookUp = mController->GetValue( SuperCamController::carLookUp );
@@ -1031,7 +1031,7 @@ void FollowCam::CalculateRod( rmt::Vector* rod,
 
 #ifdef EXTRA_ROT
     float invertMod = GetSuperCamManager()->GetSCC( GetPlayerID() )->IsInvertedCameraEnabled() ? -1.0f : 1.0f;
-#if defined(RAD_CONSOLE)
+#if defined(RAD_CONSOLE) && !defined(RAD_LINUX) // Linux uses the PC camera bindings
     float leftRight = -mController->GetAxisValue( SuperCamController::stickX );
 #elif defined(RAD_PC) || defined(RAD_LINUX)
     float left = mController->GetValue( SuperCamController::carLookLeft );
@@ -1216,7 +1216,7 @@ bool FollowCam::GetDesiredRod( rmt::Vector* rod)
     else
     {
         float invertMod = GetSuperCamManager()->GetSCC( GetPlayerID() )->IsInvertedCameraEnabled() ? -1.0f : 1.0f;
-#if defined(RAD_CONSOLE)
+#if defined(RAD_CONSOLE) && !defined(RAD_LINUX) // Linux uses the PC camera bindings
         float leftRight = mController->GetValue( SuperCamController::stickX );
 #elif defined(RAD_PC) || defined(RAD_LINUX)
         float left = mController->GetValue( SuperCamController::carLookLeft );
@@ -1249,7 +1249,7 @@ bool FollowCam::GetDesiredRod( rmt::Vector* rod)
 //=============================================================================
 bool FollowCam::IsPushingStick()
 {
-#if defined(RAD_CONSOLE)
+#if defined(RAD_CONSOLE) && !defined(RAD_LINUX) // Linux uses the PC camera bindings
     float xAxis = mController->GetValue( SuperCamController::stickX );
 #elif defined(RAD_PC) || defined(RAD_LINUX)
     float left = mController->GetValue( SuperCamController::carLookLeft );

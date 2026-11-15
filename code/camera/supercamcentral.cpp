@@ -711,7 +711,7 @@ void SuperCamCentral::Update( unsigned int milliseconds, bool isFirstSubstep )
             //Test for lookback.
             float lookBack = mController->GetValue( SuperCamController::lookBack );
 
-#if defined(RAD_CONSOLE)
+#if defined(RAD_CONSOLE) && !defined(RAD_LINUX) // Linux uses the PC camera bindings
             float altLookBack = mController->GetValue( SuperCamController::altLookBack );
 
             lookBack = mController->GetAxisValue( SuperCamController::stickY );
