@@ -847,6 +847,33 @@ void CGuiScreenController::GetAppropriateInputName( char* szInputName,
                 strcpy( szInputName, "L. Ctrl" );
         }
 
+        // Shorten the pad's input point names so they stay distinct after
+        // truncation.  The labels double as identifiers when a rebind
+        // clears the previous owner of an input, so "RightStickX" and
+        // "RightStickY" must not both collapse to "RightStic".
+        else if( controllerType == GAMEPAD )
+        {
+            static const char* const names[][2] =
+            {
+                { "LeftStickX",   "LStick X" },
+                { "LeftStickY",   "LStick Y" },
+                { "RightStickX",  "RStick X" },
+                { "RightStickY",  "RStick Y" },
+                { "LeftTrigger",  "LTrigger" },
+                { "RightTrigger", "RTrigger" },
+                { "LeftThumb",    "LStick" },
+                { "RightThumb",   "RStick" },
+            };
+            for( unsigned int i = 0; i < sizeof( names ) / sizeof( names[0] ); i++ )
+            {
+                if( strcmp( szInputName, names[i][0] ) == 0 )
+                {
+                    strcpy( szInputName, names[i][1] );
+                    break;
+                }
+            }
+        }
+
         // Truncate to max allowed length
         if( strlen( szInputName ) > MAX_INPUTNAME_LENGTH )
         {
