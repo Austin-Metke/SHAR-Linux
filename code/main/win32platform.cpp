@@ -2125,10 +2125,12 @@ bool SDLCALL Win32Platform::WndProc( void * userdata, SDL_Event * event )
             	return 0;
 #ifdef RAD_LINUX
             case SDLK_F11:
+                // Ignore auto-repeat, or holding the key flips the mode back
+                // and forth.
 #if SDL_MAJOR_VERSION < 3
-                if( event->type == SDL_KEYDOWN )
+                if( event->type == SDL_KEYDOWN && event->key.repeat == 0 )
 #else
-                if( event->type == SDL_EVENT_KEY_DOWN )
+                if( event->type == SDL_EVENT_KEY_DOWN && !event->key.repeat )
 #endif
                 {
                     if( spInstance != NULL )
