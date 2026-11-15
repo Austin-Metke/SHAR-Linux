@@ -260,6 +260,15 @@ bool pglTexture::Create(int x, int y, int bpp, int alphaDepth, int nMip, pddiTex
         bpp = 32;
     }
 
+    // Lock() and the upload always treat uncompressed textures as 4 bytes
+    // per pixel, so the storage and the reported depth must match that
+    // whatever depth the file asked for.
+    if (type != PDDI_TEXTYPE_DXT1 && type != PDDI_TEXTYPE_DXT3 && type != PDDI_TEXTYPE_DXT5 &&
+        type != PDDI_TEXTYPE_YUV)
+    {
+        bpp = 32;
+    }
+
     bits = new char* [nMipMap + 1];
     if (type == PDDI_TEXTYPE_DXT1 || type == PDDI_TEXTYPE_DXT3 || type == PDDI_TEXTYPE_DXT5)
     {
