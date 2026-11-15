@@ -80,6 +80,12 @@ void radSoundHalVoiceWin::SetBuffer( IRadSoundHalBuffer * pIRadSoundHalBuffer )
 {
     Stop( );
 
+    // Stop() only pauses.  OpenAL refuses to change the buffer of a paused
+    // source, and the old buffer must be detached before its reference is
+    // dropped or it cannot be deleted.
+    alSourceStop( m_Source );
+    alSourcei( m_Source, AL_BUFFER, 0 );
+
     m_xRadSoundHalBufferWin = NULL;
 
 	ref< IRadSoundHalAudioFormat > pOldIRadSoundHalAudioFormat = m_xIRadSoundHalAudioFormat;
@@ -151,7 +157,10 @@ void radSoundHalVoiceWin::Stop( void )
         }
 #endif // RAD_DEBUG
 
-        alSourceStop(m_Source);
+        // DirectSound's Stop() halted in place and Play() carried on from
+        // there; the players use the pair as pause/resume.  alSourceStop
+        // would rewind to the start, so pause instead.
+        alSourcePause(m_Source);
 
         rWarningMsg(alGetError() == AL_NO_ERROR, "radSoundHalVoiceWin::Stop failed");
     }
