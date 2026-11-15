@@ -101,8 +101,11 @@ void pglTexture::SetGLState(void)
 {
     if(context->contextID != contextID)
     {
+        // The SDL GL context survives a display re-init, so the old texture
+        // object is still alive: keep its name (it is deleted below) and
+        // force a re-upload instead of binding texture 0 forever.
         contextID = context->contextID;
-        gltexture = 0;
+        valid = false;
     }
 
     MICROPROFILE_SCOPEI("PDDI", "pglTexture::SetGLState", MP_RED);
