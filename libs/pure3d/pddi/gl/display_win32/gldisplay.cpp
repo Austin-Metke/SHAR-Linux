@@ -65,8 +65,8 @@ long pglDisplay ::ProcessWindowMessage(SDL_Window* win, const SDL_WindowEvent* e
             break;
 
         case SDL_WINDOWEVENT_CLOSE:
-            /* release and free the device context and rendering context */
-            SDL_GL_DeleteContext(hRC);
+            // Only a close request: the game keeps rendering until it has
+            // shut down, so the context is released by the destructor.
             break;
 
 		default:
@@ -80,8 +80,8 @@ long pglDisplay ::ProcessWindowMessage(SDL_Window* win, const SDL_WindowEvent* e
             break;
 
         case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
-            /* release and free the device context and rendering context */
-            SDL_GL_DestroyContext((SDL_GLContext)hRC);
+            // Only a close request: the game keeps rendering until it has
+            // shut down, so the context is released by the destructor.
             break;
 
         default:
