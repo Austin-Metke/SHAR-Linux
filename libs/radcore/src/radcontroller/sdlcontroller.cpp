@@ -1307,6 +1307,14 @@ class radControllerSystemSDL
         else
             return true;
 
+        //
+        // The pad could not be opened, or it is one this system never
+        // opened.  Without a handle its player index reads as -1, which
+        // must not be mistaken for the controller on port 0.
+        //
+        if( pController == NULL )
+            return true;
+
         radControllerSystemSDL* sys = (radControllerSystemSDL*)userdata;
         sys->AddRef( );
 
