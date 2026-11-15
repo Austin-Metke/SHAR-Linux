@@ -96,7 +96,7 @@ radThreadSemaphore::radThreadSemaphore( unsigned int count )
 { 
     radMemoryMonitorIdentifyAllocation( this, g_nameFTech, "radThreadSemaphore" );
 
-    m_Semaphore = (SDL_Semaphore*)SDL_CreateSemaphore(0);
+    m_Semaphore = (SDL_Semaphore*)SDL_CreateSemaphore(count);
 }
 
 //=============================================================================
