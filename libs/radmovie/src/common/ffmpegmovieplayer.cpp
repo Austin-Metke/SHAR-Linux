@@ -156,7 +156,12 @@ bool radMoviePlayer::Render( void )
         ALint state;
         alGetSourcei( m_AudioSource, AL_SOURCE_STATE, &state );
         if( state != AL_PLAYING )  // have we fallen behind, if so reset
+        {
+            // Restarting a stopped source replays its whole queue, so
+            // drop what was already played (or skipped) first.
+            FlushAudioQueue();
             alSourcePlay( m_AudioSource );
+        }
 
         FlushAudioQueue();
 
